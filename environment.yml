@@ -1,0 +1,15 @@
+name: kafs
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - pip
+  - pip:
+      - numpy==2.2.6
+      - scipy==1.17.1
+      - scikit-learn==1.7.2
+      - lightgbm==4.5.0
+      - threadpoolctl==3.6.0
+      - joblib==1.5.3
+      - pytest
+      - -e .

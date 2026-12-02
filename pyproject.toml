@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kafs"
+version = "2.0.0"
+description = "Feature selection that anchors data-driven rankings with an LLM prior over the feature names"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+# The paper used numpy 2.2.6, scipy 1.17.1, scikit-learn 1.7.2, LightGBM 4.5.0 and threadpoolctl 3.6.0 (pinned in
+# environment.yml). Other versions run normally, though base-ranker scores (and hence selected features) can differ
+# slightly; tests/test_golden.py checks exact feature orders and tight numerical agreement with the pinned versions.
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "scikit-learn>=1.7",          # LassoCV(alphas=<int>) needs 1.7
+    "lightgbm>=4.3",
+    "threadpoolctl>=3.1",
+]
+
+[project.optional-dependencies]
+test = ["pytest", "pandas"]
+
+[tool.setuptools]
+packages = ["kafs"]
